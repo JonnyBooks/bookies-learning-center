@@ -26,6 +26,15 @@ jobs:
           Path('/tmp/bookies-app.js').write_text(scripts[0])
           PY
           node --check /tmp/bookies-app.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('android-app/app/src/main/assets/market-floor.html').read_text()
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert len(scripts) == 1, 'Expected exactly one Trading Floor script'
+          Path('/tmp/bookies-market.js').write_text(scripts[0])
+          PY
+          node --check /tmp/bookies-market.js
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
